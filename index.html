@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Family Flow</title>
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Family Flow" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f1ea;
+      --surface: rgba(255,255,255,0.72);
+      --surface-strong: #fffdf9;
+      --surface-soft: #f1ece5;
+      --text: #241f1a;
+      --muted: #7c756d;
+      --line: rgba(36,31,26,0.08);
+      --teal: #0f766e;
+      --teal-soft: #d7f2ef;
+      --rose: #d86a7b;
+      --rose-soft: #fde8ec;
+      --amber: #d89a2b;
+      --amber-soft: #fff0ce;
+      --blue: #5f84d6;
+      --blue-soft: #e9efff;
+      --violet: #8b70d6;
+      --violet-soft: #efeafe;
+      --green: #4c8b4b;
+      --green-soft: #e4f3df;
+      --shadow: 0 12px 30px rgba(67, 49, 31, 0.10);
+      --radius: 22px;
+      --radius-sm: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #171513;
+      --surface: rgba(32,29,27,0.78);
+      --surface-strong: #221f1d;
+      --surface-soft: #2a2624;
+      --text: #f1ebe4;
+      --muted: #b6aea6;
+      --line: rgba(255,255,255,0.09);
+      --teal-soft: rgba(15,118,110,0.25);
+      --rose-soft: rgba(216,106,123,0.22);
+      --amber-soft: rgba(216,154,43,0.2);
+      --blue-soft: rgba(95,132,214,0.22);
+      --violet-soft: rgba(139,112,214,0.22);
+      --green-soft: rgba(76,139,75,0.22);
+      --shadow: 0 18px 36px rgba(0,0,0,0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(216,106,123,0.10), transparent 28%),
+        radial-gradient(circle at top right, rgba(15,118,110,0.10), transparent 25%),
+        var(--bg);
+      color: var(--text);
+    }
+    .app { max-width: 1220px; margin: 0 auto; padding: 22px 18px 110px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; border: 1px solid var(--line); background: var(--surface);
+      backdrop-filter: blur(18px); border-radius: 24px; box-shadow: var(--shadow); position: sticky; top: 14px; z-index: 5;
+    }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: linear-gradient(135deg, #0f766e, #d86a7b);
+      display:grid; place-items:center; color:#fff; box-shadow: var(--shadow);
+      font-size: 20px;
+    }
+    .brand h1 { margin:0; font-size: 18px; }
+    .brand p { margin:2px 0 0; color: var(--muted); font-size: 13px; }
+    .top-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .pill, .icon-btn, .btn {
+      border: 1px solid var(--line); background: var(--surface-strong); color: var(--text);
+      border-radius: 999px; min-height: 44px; padding: 0 14px; font-weight: 600;
+    }
+    .icon-btn { width:44px; display:grid; place-items:center; padding:0; }
+    .hero {
+      margin-top: 18px; display:grid; grid-template-columns: 1.25fr .95fr; gap: 18px;
+    }
+    .hero-main, .hero-side, .card {
+      border: 1px solid var(--line); background: var(--surface); backdrop-filter: blur(18px);
+      border-radius: 30px; box-shadow: var(--shadow);
+    }
+    .hero-main { padding: 28px; position: relative; overflow:hidden; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px;
+      background: var(--teal-soft); color: var(--teal); font-weight:700; font-size:13px;
+    }
+    .hero h2 {
+      margin: 18px 0 12px; font: 700 clamp(30px, 5vw, 54px) 'Playfair Display', serif; line-height: 1.02;
+      max-width: 10ch;
+    }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 60ch; }
+    .hero-tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .tag {
+      padding: 10px 14px; border-radius: 999px; background: var(--surface-strong); border:1px solid var(--line); font-size:14px; font-weight:600;
+    }
+    .hero-side { padding: 20px; display:grid; gap:14px; }
+    .mini-card {
+      background: var(--surface-strong); border:1px solid var(--line); border-radius: 22px; padding: 16px;
+    }
+    .mini-label { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .mini-value { font-size: 28px; font-weight: 800; }
+    .layout {
+      display:grid; grid-template-columns: 1.15fr .85fr; gap: 18px; margin-top: 18px;
+    }
+    .section-title { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom: 14px; }
+    .section-title h3 { margin:0; font-size: 22px; }
+    .section-title span { color: var(--muted); font-size: 14px; }
+    .card { padding: 20px; }
+    .task-list, .doc-list, .check-list { display:grid; gap: 12px; }
+    .task {
+      display:grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items:flex-start;
+      background: var(--surface-strong); border:1px solid var(--line); padding: 14px; border-radius: 20px;
+    }
+    .task-icon, .tiny-icon {
+      width: 42px; height: 42px; border-radius: 14px; display:grid; place-items:center; font-size: 20px;
+      background: var(--surface-soft);
+    }
+    .task h4 { margin:0 0 4px; font-size: 16px; }
+    .task p { margin:0; color: var(--muted); font-size: 14px; }
+    .chips, .calendar-tags { display:flex; flex-wrap:wrap; gap: 8px; margin-top: 10px; }
+    .chip { padding: 7px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .type-home { background: var(--amber-soft); color: #8a5c02; }
+    .type-kids { background: var(--rose-soft); color: #a54d5d; }
+    .type-health { background: var(--green-soft); color: #2f6a2f; }
+    .type-work { background: var(--blue-soft); color: #3c62b5; }
+    .type-study { background: var(--violet-soft); color: #654ab0; }
+    .type-shop { background: var(--teal-soft); color: var(--teal); }
+    .member { background: var(--surface-soft); color: var(--text); }
+    .accent-btn {
+      background: linear-gradient(135deg, #0f766e, #138a81); color: white; border: none;
+      min-height: 48px; border-radius: 16px; padding: 0 16px; font-weight: 800;
+      box-shadow: 0 12px 22px rgba(15,118,110,.22);
+    }
+    .soft-btn {
+      background: var(--surface-strong); border:1px solid var(--line); min-height:48px; border-radius:16px; padding:0 16px; font-weight:700;
+    }
+    .week-grid { display:grid; grid-template-columns: repeat(7, minmax(74px, 1fr)); gap: 10px; }
+    .day {
+      background: var(--surface-strong); border:1px solid var(--line); border-radius: 20px; padding: 12px; min-height: 138px;
+      display:grid; align-content:start; gap:10px;
+    }
+    .day strong { font-size: 14px; }
+    .day .date { color: var(--muted); font-size: 12px; }
+    .event {
+      border-radius: 14px; padding: 8px 10px; font-size: 12px; font-weight: 700;
+    }
+    .form-grid { display:grid; gap: 12px; }
+    .field label { display:block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field textarea, .field select {
+      width:100%; border:1px solid var(--line); background: var(--surface-strong); color: var(--text);
+      border-radius: 16px; padding: 14px 14px; font: inherit;
+    }
+    .field textarea { min-height: 92px; resize: vertical; }
+    .row-2 { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .toggle-row, .repeat-row { display:flex; flex-wrap:wrap; gap: 8px; }
+    .toggle-pill {
+      padding: 10px 12px; border-radius: 999px; background: var(--surface-strong); border:1px solid var(--line); font-size: 13px; font-weight:700;
+      cursor:pointer;
+    }
+    .toggle-pill.active { background: var(--teal-soft); color: var(--teal); border-color: transparent; }
+    .doc-item, .check-item {
+      display:flex; align-items:center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: var(--surface-strong); border:1px solid var(--line);
+    }
+    .doc-item b, .check-item b { display:block; font-size: 14px; }
+    .doc-item span, .check-item span { color: var(--muted); font-size: 12px; }
+    .family-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .member-card {
+      background: var(--surface-strong); border:1px solid var(--line); border-radius: 22px; padding: 14px;
+      display:grid; gap:8px;
+    }
+    .member-head { display:flex; align-items:center; gap:10px; }
+    .member-avatar {
+      width:44px; height:44px; border-radius:16px; display:grid; place-items:center; color:#fff; font-size:20px;
+    }
+    .mobile-nav {
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; width: min(94%, 560px);
+      background: rgba(255,253,249,0.86); border:1px solid rgba(36,31,26,0.08); backdrop-filter: blur(18px);
+      box-shadow: var(--shadow); border-radius: 24px; padding: 10px; display:none; grid-template-columns: repeat(4, 1fr); gap: 8px; z-index: 9;
+    }
+    [data-theme="dark"] .mobile-nav { background: rgba(34,31,29,0.88); border-color: rgba(255,255,255,0.08); }
+    .mobile-nav button {
+      min-height: 56px; border:none; background: transparent; border-radius: 18px; color: var(--text);
+      display:grid; gap:4px; place-items:center; font-size:12px; font-weight:700;
+    }
+    .mobile-nav button.active { background: var(--teal-soft); color: var(--teal); }
+    .toast {
+      position: fixed; right: 16px; top: 90px; background: var(--surface-strong); border:1px solid var(--line); box-shadow: var(--shadow);
+      border-radius: 18px; padding: 14px 16px; font-weight: 700; display:none; z-index: 10;
+    }
+    @media (max-width: 980px) {
+      .hero, .layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .app { padding-inline: 14px; }
+      .topbar { border-radius: 20px; }
+      .week-grid { grid-template-columns: repeat(2, 1fr); }
+      .row-2, .family-grid { grid-template-columns: 1fr; }
+      .top-actions .pill:nth-child(1) { display:none; }
+      .mobile-nav { display:grid; }
+      .hero-main, .hero-side, .card { border-radius: 24px; }
+      .hero h2 { max-width: 12ch; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">✦</div>
+        <div>
+          <h1>Family Flow</h1>
+          <p>Тёплый семейный планер на каждый день</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="pill">🌿 Всё важное — в одном красивом ритме</div>
+        <button class="icon-btn" id="themeToggle" aria-label="Сменить тему">🌙</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">💛 Для семьи, дома и спокойной недели</div>
+        <h2>Когда у каждого свой день, а у семьи — общий ритм</h2>
+        <p>Планируйте домашние дела, школу, спорт, покупки и важные документы в одном уютном пространстве. Быстро находите задачи по цветам, отмечайте шаги чек-листа и храните всё нужное рядом.</p>
+        <div class="hero-tags">
+          <span class="tag">📅 Семейная неделя</span>
+          <span class="tag">📎 Документы в карточках</span>
+          <span class="tag">☑️ Чек-листы</span>
+          <span class="tag">🎨 Цвета по типам дел</span>
+        </div>
+      </div>
+      <aside class="hero-side">
+        <div class="mini-card">
+          <div class="mini-label">Сегодня в фокусе</div>
+          <div class="mini-value">7 дел</div>
+          <div class="chips"><span class="chip type-home">🏡 Дом</span><span class="chip type-kids">🧒 Дети</span><span class="chip type-health">💚 Здоровье</span></div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-label">Семья на этой неделе</div>
+          <div class="mini-value">4 человека</div>
+          <div class="chips"><span class="chip member">👩 Анна</span><span class="chip member">👨 Илья</span><span class="chip member">👧 Маша</span><span class="chip member">👦 Лёва</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="layout">
+      <div style="display:grid; gap:18px;">
+        <section class="card">
+          <div class="section-title">
+            <h3>Сегодня</h3>
+            <span>Только то, что реально важно</span>
+          </div>
+          <div class="task-list" id="taskList">
+            <article class="task">
+              <div class="task-icon" style="background:var(--amber-soft);">🧺</div>
+              <div>
+                <h4>Разобрать стирку и сложить детскую форму</h4>
+                <p>Удобно сделать до 18:00, чтобы утром всё было готово без спешки.</p>
+                <div class="chips"><span class="chip type-home">Дом</span><span class="chip member">Анна</span></div>
+              </div>
+              <button class="soft-btn">Готово</button>
+            </article>
+            <article class="task">
+              <div class="task-icon" style="background:var(--rose-soft);">🎒</div>
+              <div>
+                <h4>Проверить рюкзак Маши перед кружком</h4>
+                <p>Кроссовки, бутылка воды, сменная футболка и анкета.</p>
+                <div class="chips"><span class="chip type-kids">Дети</span><span class="chip member">Маша</span></div>
+              </div>
+              <button class="soft-btn">Готово</button>
+            </article>
+            <article class="task">
+              <div class="task-icon" style="background:var(--green-soft);">💊</div>
+              <div>
+                <h4>Записать папу на приём и сохранить направление</h4>
+                <p>Номер клиники уже найден — осталось выбрать время и прикрепить файл.</p>
+                <div class="chips"><span class="chip type-health">Здоровье</span><span class="chip member">Илья</span></div>
+              </div>
+              <button class="soft-btn">Готово</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">
+            <h3>Нежная неделя</h3>
+            <span>С первого взгляда понятно, у кого что происходит</span>
+          </div>
+          <div class="week-grid">
+            <div class="day"><div><strong>Пн</strong><div class="date">20 апр</div></div><div class="event" style="background:var(--rose-soft); color:#a54d5d;">🩰 Балет Маши</div><div class="event" style="background:var(--amber-soft); color:#8a5c02;">🛒 Покупки</div></div>
+            <div class="day"><div><strong>Вт</strong><div class="date">21 апр</div></div><div class="event" style="background:var(--teal-soft); color:var(--teal);">🏡 Уборка кухни</div></div>
+            <div class="day"><div><strong>Ср</strong><div class="date">22 апр</div></div><div class="event" style="background:var(--green-soft); color:#2f6a2f;">🩺 Педиатр</div></div>
+            <div class="day"><div><strong>Чт</strong><div class="date">23 апр</div></div><div class="event" style="background:var(--violet-soft); color:#654ab0;">📚 Английский</div></div>
+            <div class="day"><div><strong>Пт</strong><div class="date">24 апр</div></div><div class="event" style="background:var(--blue-soft); color:#3c62b5;">💼 Созвон</div></div>
+            <div class="day"><div><strong>Сб</strong><div class="date">25 апр</div></div><div class="event" style="background:var(--amber-soft); color:#8a5c02;">🌿 Парк и пикник</div></div>
+            <div class="day"><div><strong>Вс</strong><div class="date">26 апр</div></div><div class="event" style="background:var(--teal-soft); color:var(--teal);">🕯️ Спокойный вечер</div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">
+            <h3>Карточка задачи</h3>
+            <span>Всё важное по делу — в одном месте</span>
+          </div>
+          <article class="task" style="grid-template-columns:auto 1fr;">
+            <div class="task-icon" style="background:var(--blue-soft);">📎</div>
+            <div>
+              <h4>Собрать документы для секции</h4>
+              <p>Храните описание, чек-лист и файлы прямо внутри задачи, чтобы не искать их в переписках и галерее.</p>
+            </div>
+          </article>
+          <div style="margin-top:14px; display:grid; gap:16px;">
+            <div>
+              <div class="section-title" style="margin-bottom:10px;"><h3 style="font-size:18px;">Чек-лист</h3><span>3 шага</span></div>
+              <div class="check-list" id="checkList">
+                <div class="check-item"><div class="tiny-icon" style="background:var(--green-soft);">✅</div><div><b>Справка от врача</b><span>Уже готово</span></div></div>
+                <div class="check-item"><div class="tiny-icon" style="background:var(--surface-soft);">⬜</div><div><b>Квитанция об оплате</b><span>Нужно прикрепить PDF</span></div></div>
+                <div class="check-item"><div class="tiny-icon" style="background:var(--surface-soft);">⬜</div><div><b>Фото 3×4</b><span>Сделать до пятницы</span></div></div>
+              </div>
+            </div>
+            <div>
+              <div class="section-title" style="margin-bottom:10px;"><h3 style="font-size:18px;">Файлы и заметки</h3><span>Всегда под рукой</span></div>
+              <div class="doc-list" id="attachmentList">
+                <div class="doc-item"><div class="tiny-icon" style="background:var(--amber-soft);">📄</div><div><b>anketa-sekciya.pdf</b><span>Анкета для печати</span></div></div>
+                <div class="doc-item"><div class="tiny-icon" style="background:var(--rose-soft);">🖼️</div><div><b>photo-masha.jpg</b><span>Фотография для анкеты</span></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div style="display:grid; gap:18px;">
+        <section class="card">
+          <div class="section-title">
+            <h3>Новое дело</h3>
+            <span>Красиво, быстро, без лишнего</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Название</label>
+              <input id="taskName" value="Подготовить документы для кружка" />
+            </div>
+            <div class="field">
+              <label>Небольшая заметка</label>
+              <textarea id="taskNote">Собрать фото, справку и квитанцию. Вечером проверить рюкзак.</textarea>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label>Тип дела</label>
+                <select id="taskType">
+                  <option value="type-home">🏡 Дом</option>
+                  <option value="type-kids" selected>🧒 Дети</option>
+                  <option value="type-health">💚 Здоровье</option>
+                  <option value="type-work">💼 Работа</option>
+                  <option value="type-study">📚 Учёба</option>
+                  <option value="type-shop">🛒 Покупки</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Для кого</label>
+                <select id="taskMember">
+                  <option>Анна</option>
+                  <option selected>Маша</option>
+                  <option>Илья</option>
+                  <option>Лёва</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label style="display:block; font-size:13px; color:var(--muted); margin-bottom:6px;">Повтор</label>
+              <div class="repeat-row" id="repeatRow">
+                <button class="toggle-pill active">Пн</button>
+                <button class="toggle-pill">Вт</button>
+                <button class="toggle-pill active">Ср</button>
+                <button class="toggle-pill">Чт</button>
+                <button class="toggle-pill">Пт</button>
+                <button class="toggle-pill">Сб</button>
+                <button class="toggle-pill">Вс</button>
+              </div>
+            </div>
+            <div class="row-2">
+              <button class="accent-btn" id="createTask">✨ Сохранить дело</button>
+              <button class="soft-btn" id="addAttachment">📎 Добавить файл</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">
+            <h3>Семья</h3>
+            <span>Кто чем занят</span>
+          </div>
+          <div class="family-grid">
+            <div class="member-card"><div class="member-head"><div class="member-avatar" style="background:#d86a7b;">👩</div><div><b>Анна</b><div style="color:var(--muted); font-size:13px;">Дом и покупки</div></div></div><div class="chips"><span class="chip type-home">3 дела</span></div></div>
+            <div class="member-card"><div class="member-head"><div class="member-avatar" style="background:#5f84d6;">👨</div><div><b>Илья</b><div style="color:var(--muted); font-size:13px;">Работа и здоровье</div></div></div><div class="chips"><span class="chip type-work">2 дела</span></div></div>
+            <div class="member-card"><div class="member-head"><div class="member-avatar" style="background:#8b70d6;">👧</div><div><b>Маша</b><div style="color:var(--muted); font-size:13px;">Кружки и школа</div></div></div><div class="chips"><span class="chip type-study">4 дела</span></div></div>
+            <div class="member-card"><div class="member-head"><div class="member-avatar" style="background:#0f766e;">👦</div><div><b>Лёва</b><div style="color:var(--muted); font-size:13px;">Садик и прогулки</div></div></div><div class="chips"><span class="chip type-kids">2 дела</span></div></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Навигация">
+    <button class="active">🏠<span>Сегодня</span></button>
+    <button>📅<span>Неделя</span></button>
+    <button>➕<span>Новое</span></button>
+    <button>👨‍👩‍👧‍👦<span>Семья</span></button>
+  </nav>
+
+  <div class="toast" id="toast">Готово</div>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    themeToggle.textContent = dark ? '☀️' : '🌙';
+    themeToggle.addEventListener('click', () => {
+      dark = !dark;
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      themeToggle.textContent = dark ? '☀️' : '🌙';
+    });
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.style.display = 'none', 2200);
+    }
+
+    document.querySelectorAll('.toggle-pill').forEach(btn => {
+      btn.addEventListener('click', () => btn.classList.toggle('active'));
+    });
+
+    const typeMap = {
+      'type-home': { icon: '🏡', label: 'Дом', soft: 'var(--amber-soft)' },
+      'type-kids': { icon: '🧒', label: 'Дети', soft: 'var(--rose-soft)' },
+      'type-health': { icon: '💚', label: 'Здоровье', soft: 'var(--green-soft)' },
+      'type-work': { icon: '💼', label: 'Работа', soft: 'var(--blue-soft)' },
+      'type-study': { icon: '📚', label: 'Учёба', soft: 'var(--violet-soft)' },
+      'type-shop': { icon: '🛒', label: 'Покупки', soft: 'var(--teal-soft)' }
+    };
+
+    document.getElementById('createTask').addEventListener('click', () => {
+      const name = document.getElementById('taskName').value.trim() || 'Новое дело';
+      const note = document.getElementById('taskNote').value.trim() || 'Без заметки';
+      const type = document.getElementById('taskType').value;
+      const member = document.getElementById('taskMember').value;
+      const config = typeMap[type];
+      const article = document.createElement('article');
+      article.className = 'task';
+      article.innerHTML = `
+        <div class="task-icon" style="background:${config.soft};">${config.icon}</div>
+        <div>
+          <h4>${name}</h4>
+          <p>${note}</p>
+          <div class="chips"><span class="chip ${type}">${config.label}</span><span class="chip member">${member}</span></div>
+        </div>
+        <button class="soft-btn">Готово</button>`;
+      document.getElementById('taskList').prepend(article);
+      showToast('Дело красиво добавлено ✨');
+    });
+
+    document.getElementById('addAttachment').addEventListener('click', () => {
+      const row = document.createElement('div');
+      row.className = 'doc-item';
+      row.innerHTML = '<div class="tiny-icon" style="background:var(--blue-soft);">📎</div><div><b>family-note.pdf</b><span>Файл добавлен к карточке</span></div>';
+      document.getElementById('attachmentList').prepend(row);
+      showToast('Файл добавлен 📎');
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
